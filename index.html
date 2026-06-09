@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Syllabus Policy Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg: #F1F1F2;
+      --card: #FFFFFF;
+      --ink: #000000;
+      --muted: #58595B;
+      --accent: #BF311A;
+      --accent-dark: #8F2414;
+      --accent-light: #FFF3D6;
+      --border: #DCDDDE;
+      --warn: #FFF3D6;
+      --warn-border: #FDB913;
+      --success: #000000;
+      --success-hover: #58595B;
+      --gray-hover: #C7C8CA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--accent);
+      border-bottom: 6px solid #FDB913;
+      padding: 1.25rem 1.5rem;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    header p {
+      margin: 0.35rem 0 0;
+      color: #FFF3D6;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 1.25rem;
+    }
+
+    aside,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    aside {
+      height: fit-content;
+      position: sticky;
+      top: 1rem;
+    }
+
+    .progress {
+      height: 9px;
+      background: #DCDDDE;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .steps li {
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .steps li.active {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: bold;
+      border-left: 4px solid var(--accent);
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.45rem;
+    }
+
+    .help {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .rationale {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    .warning {
+      background: var(--warn);
+      border-left: 4px solid var(--warn-border);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 1rem 0 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid #FFF3D6;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      background: #F1F1F2;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.96rem;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .check-option input {
+      margin-top: 0.2rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .secondary {
+      background: #DCDDDE;
+      color: #000000;
+    }
+
+    .secondary:hover {
+      background: var(--gray-hover);
+    }
+
+    .success {
+      background: var(--success);
+      color: white;
+    }
+
+    .success:hover {
+      background: var(--success-hover);
+    }
+
+    #policyDraft {
+      min-height: 620px;
+      font-family: Arial, sans-serif;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Syllabus Policy Builder</h1>
+    <p>A faster guided tool for drafting clear, inclusive, and maintainable course policies.</p>
+  </header>
+
+  <main>
+    <aside>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <ul class="steps" id="steps"></ul>
+    </aside>
+
+    <section class="card">
+      <form id="builderForm">
+        <div id="screen"></div>
+
+        <div class="button-row" id="navButtons">
+          <button type="button" class="secondary" id="backBtn">Back</button>
+          <button type="button" class="primary" id="nextBtn">Next</button>
+        </div>
+      </form>
+
+      <div id="draftScreen" class="hidden">
+        <div class="section-label">Generated Policy</div>
+        <h2>Editable syllabus language</h2>
+        <p class="help">
+          Review this language carefully. It should match what you can actually apply consistently for all students.
+        </p>
+
+        <textarea id="policyDraft"></textarea>
+
+        <div class="button-row">
+          <button type="button" class="secondary" id="editBtn">Edit Responses</button>
+          <button type="button" class="secondary" id="copyBtn">Copy Policy</button>
+          <button type="button" class="success" id="downloadBtn">Download .txt</button>
+          <button type="button" class="primary" id="resetBtn">Start Over</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = JSON.parse(localStorage.getItem("syllabusPolicyBuilder") || "{}");
+
+    const screens = [
+      "Policy & Modality",
+      "Assignments",
+      "Purpose & Fit",
+      "Policy Roles",
+      "Policy Details",
+      "Extenuating Circumstances",
+      "Final Check"
+    ];
+
+    let current = 0;
+
+    const screen = document.getElementById("screen");
+    const steps = document.getElementById("steps");
+    const progressBar = document.getElementById("progressBar");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const builderForm = document.getElementById("builderForm");
+    const draftScreen = document.getElementById("draftScreen");
+    const policyDraft = document.getElementById("policyDraft");
+
+    function h(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function save() {
+      document.querySelectorAll("input, select, textarea").forEach(el => {
+        if (!el.name) return;
+
+        if (el.type === "checkbox") {
+          if (!state[el.name]) state[el.name] = [];
+          const values = new Set(state[el.name]);
+          if (el.checked) values.add(el.value);
+          else values.delete(el.value);
+          state[el.name] = Array.from(values);
+        } else {
+          state[el.name] = el.value;
+        }
+      });
+
+      localStorage.setItem("syllabusPolicyBuilder", JSON.stringify(state));
+    }
+
+    function resetApp() {
+      Object.keys(state).forEach(key => delete state[key]);
+      localStorage.removeItem("syllabusPolicyBuilder");
+      current = 0;
+      policyDraft.value = "";
+      draftScreen.classList.add("hidden");
+      builderForm.classList.remove("hidden");
+      render();
+    }
+
+    function val(key, fallback = "") {
+      return state[key] && String(state[key]).trim()
+        ? String(state[key]).trim()
+        : fallback;
+    }
+
+    function arr(key) {
+      return Array.isArray(state[key]) ? state[key] : [];
+    }
+
+    function checked(name, value) {
+      return arr(name).includes(value) ? "checked" : "";
+    }
+
+    function selected(name, value) {
+      return val(name) === value ? "selected" : "";
+    }
+
+    function selectedPolicyName() {
+      return val("policyType", "Course Policy");
+    }
+
+    function policyUsesExtenuatingCircumstances() {
+      return selectedPolicyName() === "Attendance" || selectedPolicyName() === "Late or Make-Up Work";
+    }
+
+    function allowsFaceToFaceProctoring() {
+      return val("modality") === "Mixed mode" || val("modality") === "Face-to-face";
+    }
+
+    function renderSteps() {
+      steps.innerHTML = screens.map((s, i) =>
+        `<li class="${i === current ? "active" : ""}">${i + 1}. ${s}</li>`
+      ).join("");
+
+      progressBar.style.width = `${((current + 1) / screens.length) * 100}%`;
+      backBtn.disabled = current === 0;
+      nextBtn.textContent = current === screens.length - 1 ? "Write Policy" : "Next";
+    }
+
+    function render() {
+      save();
+      renderSteps();
+
+      if (current === 0) renderPolicyModality();
+      if (current === 1) renderAssignments();
+      if (current === 2) renderPurposeFit();
+      if (current === 3) renderRoles();
+      if (current === 4) renderDetails();
+      if (current === 5) renderExtenuating();
+      if (current === 6) renderFinalCheck();
+    }
+
+    function renderPolicyModality() {
+      screen.innerHTML = `
+        <div class="section-label">Start Here</div>
+        <h2>Which policy are you writing?</h2>
+        <p class="help">
+          Choose the policy area and course modality first so the final language fits the course structure.
+        </p>
+
+        <label for="policyType">Policy area</label>
+        <select id="policyType" name="policyType">
+          <option value="">Select one</option>
+          <option ${selected("policyType", "Attendance")}>Attendance</option>
+          <option ${selected("policyType", "Late or Make-Up Work")}>Late or Make-Up Work</option>
+          <option ${selected("policyType", "Academic Integrity")}>Academic Integrity</option>
+          <option ${selected("policyType", "Exam Proctoring")}>Exam Proctoring</option>
+        </select>
+
+        <label for="modality">Course modality</label>
+        <select id="modality" name="modality">
+          <option value="">Select one</option>
+          <option ${selected("modality", "Asynchronous online")}>Asynchronous online</option>
+          <option ${selected("modality", "Mixed mode")}>Mixed mode</option>
+          <option ${selected("modality", "Face-to-face")}>Face-to-face</option>
+        </select>
+      `;
+    }
+
+    function renderAssignments() {
+      screen.innerHTML = `
+        <div class="section-label">Scope</div>
+        <h2>Which assignments or activities does this policy relate to?</h2>
+        <p class="help">
+          Select all that apply. This helps students understand where the policy applies and where expectations may differ.
+        </p>
+
+        <div class="checkbox-grid">
+          ${[
+            "Class meetings",
+            "Homework",
+            "Quizzes",
+            "Exams",
+            "Papers / Projects",
+            "Discussion boards",
+            "Labs",
+            "In-class activities",
+            "Presentations",
+            "Group work",
+            "Participation",
+            "Clinical / Fieldwork",
+            "Skills practice"
+          ].map(item => `
+            <label class="check-option">
+              <input type="checkbox" name="assignments" value="${h(item)}" ${checked("assignments", item)}>
+              ${h(item)}
+            </label>
+          `).join("")}
+        </div>
+
+        <label for="otherAssignments">Other assignments or activities not listed</label>
+        <input type="text" id="otherAssignments" name="otherAssignments" value="${h(val("otherAssignments"))}" placeholder="Add other items here">
+      `;
+    }
+
+    function renderPurposeFit() {
+      const policy = selectedPolicyName();
+
+      screen.innerHTML = `
+        <div class="section-label">Purpose & Fit</div>
+        <h2>Why does this policy matter in your course?</h2>
+
+        <div class="rationale">
+          Students are more likely to understand and follow a policy when they can see its purpose.
+          This step helps connect the policy to course success, fairness, learning, and the kind of classroom environment you want to create.
+          It also helps make sure the final policy does more than list penalties.
+        </div>
+
+        <label for="typeReflection">
+          In a few sentences, explain the purpose of your ${h(policy.toLowerCase())} policy, why it matters for success in this course, and how it supports the learning experience you want students to have.
+        </label>
+        <textarea id="typeReflection" name="typeReflection" placeholder="Example: This policy helps students stay engaged, plan ahead, and understand what to do when problems arise. It matters because the work in this course builds over time, and students need regular opportunities for practice, feedback, and participation.">${h(val("typeReflection"))}</textarea>
+      `;
+    }
+
+    function renderRoles() {
+      const policy = selectedPolicyName().toLowerCase();
+
+      screen.innerHTML = `
+        <div class="section-label">Content of Policy</div>
+        <h2>Instructor role and student responsibilities</h2>
+        <p class="help">
+          This section helps the final policy communicate shared responsibility specifically for this policy.
+        </p>
+
+        <label for="instructorRole">What is your role as the instructor in applying this ${h(policy)} policy?</label>
+        <textarea id="instructorRole" name="instructorRole" placeholder="Example: I will explain the policy clearly, apply it consistently, respond to student communication, and identify appropriate next steps when the policy applies.">${h(val("instructorRole"))}</textarea>
+
+        <label for="studentResponsibilities">What are students responsible for doing under this ${h(policy)} policy?</label>
+        <textarea id="studentResponsibilities" name="studentResponsibilities" placeholder="Example: Students are responsible for reading the policy, following the stated expectations, communicating promptly when concerns arise, and providing any required information by the stated timeline.">${h(val("studentResponsibilities"))}</textarea>
+      `;
+    }
+
+    function renderDetails() {
+      const policy = selectedPolicyName();
+
+      if (policy === "Attendance") {
+        screen.innerHTML = `
+          <div class="section-label">Attendance Policy Details</div>
+          <h2>Set the attendance expectations</h2>
+          <p class="help">
+            Attendance policies should clearly explain how many absences are allowed and what grade-related consequence applies after that point.
+            Faculty may apply grade consequences described in the syllabus, but should not state that they will withdraw students.
+          </p>
+
+          <label for="allowedAbsences">How many absences are allowed before a grade-related penalty applies?</label>
+          <input type="number" id="allowedAbsences" name="allowedAbsences" min="0" value="${h(val("allowedAbsences"))}" placeholder="Example: 3">
+
+          <label for="attendancePenalty">What is the grade-related penalty after that number?</label>
+          <textarea id="attendancePenalty" name="attendancePenalty" placeholder="Example: After 3 absences, each additional absence lowers the final course grade by 2 percentage points.">${h(val("attendancePenalty"))}</textarea>
+
+          <label for="attendanceTardies">How should late arrivals, early departures, or partial attendance be handled?</label>
+          <textarea id="attendanceTardies" name="attendanceTardies" placeholder="Example: Two late arrivals or early departures may count as one absence.">${h(val("attendanceTardies"))}</textarea>
+
+          <label for="attendanceActivities">Are there specific activities where attendance is especially important?</label>
+          <textarea id="attendanceActivities" name="attendanceActivities" placeholder="Example: Labs, exams, group work, presentations, and skills practice depend on participation during the scheduled class time.">${h(val("attendanceActivities"))}</textarea>
+        `;
+        return;
+      }
+
+      if (policy === "Late or Make-Up Work") {
+        screen.innerHTML = `
+          <div class="section-label">Late or Make-Up Work Details</div>
+          <h2>Set the late and make-up work expectations</h2>
+          <p class="help">
+            Students should be able to tell what happens if work is late, missed, or submitted after feedback has already been given.
+          </p>
+
+          <label for="mainExpectation">What is the main expectation students should understand?</label>
+          <textarea id="mainExpectation" name="mainExpectation" placeholder="Example: Students should submit work by the posted deadline and communicate as early as possible when a serious issue affects their ability to complete work.">${h(val("mainExpectation"))}</textarea>
+
+          <label for="standardOutcome">What is the usual outcome for late or missed work?</label>
+          <textarea id="standardOutcome" name="standardOutcome" placeholder="Example: Late work may be accepted up to 5 days after the deadline with a 10% deduction per day.">${h(val("standardOutcome"))}</textarea>
+
+          <label for="limits">What limits or cutoffs apply?</label>
+          <textarea id="limits" name="limits" placeholder="Example: Work may not be accepted after feedback has been returned, after the unit closes, or after the posted late window ends.">${h(val("limits"))}</textarea>
+
+          <label for="appliesEqually">Will this policy be applied to all assignments equally?</label>
+          <select id="appliesEqually" name="appliesEqually">
+            <option value="">Select one</option>
+            <option ${selected("appliesEqually", "Yes")}>Yes</option>
+            <option ${selected("appliesEqually", "No")}>No</option>
+          </select>
+
+          <div id="assignmentDifferencesWrap" class="${val("appliesEqually") === "No" ? "" : "hidden"}">
+            <label for="assignmentDifferences">Explain how the policy differs by assignment or activity.</label>
+            <textarea id="assignmentDifferences" name="assignmentDifferences" placeholder="Example: Homework may be submitted late within the posted window. Labs, presentations, exams, and discussions may require different arrangements because they depend on timing, participation, feedback, or collaboration.">${h(val("assignmentDifferences"))}</textarea>
+          </div>
+        `;
+
+        const applies = document.getElementById("appliesEqually");
+        applies.addEventListener("change", e => {
+          state.appliesEqually = e.target.value;
+          localStorage.setItem("syllabusPolicyBuilder", JSON.stringify(state));
+          renderDetails();
+        });
+
+        return;
+      }
+
+      if (policy === "Academic Integrity") {
+        screen.innerHTML = `
+          <div class="section-label">Academic Integrity Details</div>
+          <h2>Set academic integrity and AI expectations</h2>
+          <p class="help">
+            Students need to know what counts as appropriate help, what counts as academic dishonesty, how AI may or may not be used, and what penalties apply.
+          </p>
+
+          <label for="aiUse">How is AI handled in this course?</label>
+          <textarea id="aiUse" name="aiUse" placeholder="Example: AI tools may be used for brainstorming and studying, but not for generating final submitted work unless the assignment specifically allows it. Students must cite or acknowledge AI use when required.">${h(val("aiUse"))}</textarea>
+
+          <label for="integrityExpectation">What specific academic integrity expectations should students understand?</label>
+          <textarea id="integrityExpectation" name="integrityExpectation" placeholder="Example: Students must submit their own work, properly cite sources, follow assignment directions, and ask questions before using outside help or technology in ways that are unclear.">${h(val("integrityExpectation"))}</textarea>
+
+          <label for="firstOffense">Penalty for a first offense</label>
+          <textarea id="firstOffense" name="firstOffense" placeholder="Example: A grade of 0 on the assignment and a required meeting with the instructor.">${h(val("firstOffense"))}</textarea>
+
+          <label for="secondOffense">Penalty for a second offense</label>
+          <textarea id="secondOffense" name="secondOffense" placeholder="Example: A grade of 0 on the assignment and a formal report to the appropriate college office.">${h(val("secondOffense"))}</textarea>
+
+          <label for="thirdOffense">Penalty for a third or severe offense</label>
+          <textarea id="thirdOffense" name="thirdOffense" placeholder="Example: A grade of 0 on the assignment or exam, possible course-level grade consequences, and a formal report to the Office of Student Conduct.">${h(val("thirdOffense"))}</textarea>
+        `;
+        return;
+      }
+
+      if (policy === "Exam Proctoring") {
+        let faceToFaceBlock = "";
+
+        if (allowsFaceToFaceProctoring()) {
+          faceToFaceBlock = `
+            <label for="faceToFaceProctoring">Will face-to-face proctoring be available or required?</label>
+            <select id="faceToFaceProctoring" name="faceToFaceProctoring">
+              <option value="">Select one</option>
+              <option ${selected("faceToFaceProctoring", "No")}>No</option>
+              <option ${selected("faceToFaceProctoring", "Yes, available as an option")}>Yes, available as an option</option>
+              <option ${selected("faceToFaceProctoring", "Yes, required for some exams")}>Yes, required for some exams</option>
+            </select>
+
+            <div id="faceToFaceProctoringDetailsWrap" class="${val("faceToFaceProctoring").startsWith("Yes") ? "" : "hidden"}">
+              <label for="faceToFaceProctoringDetails">Explain the face-to-face proctoring procedure.</label>
+              <textarea id="faceToFaceProctoringDetails" name="faceToFaceProctoringDetails" placeholder="Example: Students who use the face-to-face proctoring option must test during the scheduled class period or at an approved campus testing location.">${h(val("faceToFaceProctoringDetails"))}</textarea>
+            </div>
+          `;
+        } else if (val("modality") === "Asynchronous online") {
+          faceToFaceBlock = `
+            <div class="warning">
+              Face-to-face proctoring is not available for asynchronous online courses. Use Honorlock or LockDown Browser for this modality.
+            </div>
+          `;
+        } else {
+          faceToFaceBlock = `
+            <div class="warning">
+              Face-to-face proctoring options appear only after Mixed mode or Face-to-face is selected as the modality.
+            </div>
+          `;
+        }
+
+        screen.innerHTML = `
+          <div class="section-label">Exam Proctoring Details</div>
+          <h2>Set exam proctoring requirements and consequences</h2>
+          <p class="help">
+            For this app, exam proctoring tools are limited to Honorlock or LockDown Browser.
+            Face-to-face proctoring can only be included for mixed mode or face-to-face courses.
+          </p>
+
+          <label for="proctoringUsed">What proctoring tool is used?</label>
+          <select id="proctoringUsed" name="proctoringUsed">
+            <option value="">Select one</option>
+            <option ${selected("proctoringUsed", "Honorlock")}>Honorlock</option>
+            <option ${selected("proctoringUsed", "LockDown Browser")}>LockDown Browser</option>
+          </select>
+
+          ${faceToFaceBlock}
+
+          <label for="studentRequirements">What requirements must students meet?</label>
+          <textarea id="studentRequirements" name="studentRequirements" placeholder="Example: Students must have a working camera and microphone, valid photo ID if required, a quiet testing space, adequate lighting, and only approved materials available.">${h(val("studentRequirements"))}</textarea>
+
+          <label for="proctoringProcedure">What procedure should students follow?</label>
+          <textarea id="proctoringProcedure" name="proctoringProcedure" placeholder="Example: Students must complete the identity check, room scan, camera and microphone check, and remain visible during the exam.">${h(val("proctoringProcedure"))}</textarea>
+
+          <label for="minorViolations">Consequences for minor procedural issues</label>
+          <textarea id="minorViolations" name="minorViolations" placeholder="Example: Minor Procedural Issues, such as poor lighting, a partial room scan, or noise in the background: On the first attempt, a warning will be issued by email. If the behavior continues, a 10% point deduction will be applied to the exam.">${h(val("minorViolations"))}</textarea>
+
+          <label for="majorViolations">Consequences for major procedural violations</label>
+          <textarea id="majorViolations" name="majorViolations" placeholder="Example: Major Procedural Violations, such as failure to perform a room scan, unauthorized materials on the desk, leaving the camera view, or only part of the face being visible: On the first attempt, a required Zoom meeting will be scheduled. If the behavior continues on the next exam, the exam will be invalidated and a grade of 0 will be recorded.">${h(val("majorViolations"))}</textarea>
+
+          <label for="dishonestyEvidence">Consequences for evidence of academic dishonesty</label>
+          <textarea id="dishonestyEvidence" name="dishonestyEvidence" placeholder="Example: Evidence of Academic Dishonesty, such as using a phone, collaborating with others, or accessing unauthorized websites: The exam will receive a grade of 0 and a formal report will be filed with the Office of Student Conduct.">${h(val("dishonestyEvidence"))}</textarea>
+        `;
+
+        const faceSelect = document.getElementById("faceToFaceProctoring");
+        if (faceSelect) {
+          faceSelect.addEventListener("change", e => {
+            state.faceToFaceProctoring = e.target.value;
+            localStorage.setItem("syllabusPolicyBuilder", JSON.stringify(state));
+            renderDetails();
+          });
+        }
+
+        return;
+      }
+
+      screen.innerHTML = `
+        <div class="section-label">Policy Details</div>
+        <h2>Select a policy area first</h2>
+        <p class="help">Go back to the first screen and choose one of the four policy areas.</p>
+      `;
+    }
+
+    function renderExtenuating() {
+      if (!policyUsesExtenuatingCircumstances()) {
+        screen.innerHTML = `
+          <div class="section-label">Extenuating Circumstances</div>
+          <h2>This section is not needed for this policy type.</h2>
+          <p class="help">
+            Extenuating circumstance questions are used for Attendance and Late or Make-Up Work policies.
+            Continue to the final check.
+          </p>
+        `;
+        return;
+      }
+
+      screen.innerHTML = `
+        <div class="section-label">Extenuating Circumstances</div>
+        <h2>What exceptions or flexibility should be available?</h2>
+        <p class="help">
+          Use examples without creating a restrictive list. “Situations such as” keeps the policy clear without excluding circumstances you did not predict.
+        </p>
+
+        <label for="hasExtenuating">Will extenuating circumstances be considered?</label>
+        <select id="hasExtenuating" name="hasExtenuating">
+          <option value="">Select one</option>
+          <option ${selected("hasExtenuating", "Yes")}>Yes</option>
+          <option ${selected("hasExtenuating", "No")}>No</option>
+        </select>
+
+        <div id="extenuatingDetails" class="${val("hasExtenuating") === "Yes" ? "" : "hidden"}">
+          <label for="extenuatingExamples">What kinds of situations may warrant an exception or flexibility?</label>
+          <textarea id="extenuatingExamples" name="extenuatingExamples" placeholder="Example: Situations such as significant illness, caregiving responsibilities, bereavement, transportation disruption, technology failure, legal obligations, military service, religious observance, or other emergencies may warrant flexibility.">${h(val("extenuatingExamples"))}</textarea>
+
+          <label for="documentation">What documentation or verification is needed?</label>
+          <select id="documentation" name="documentation">
+            <option value="">Select one</option>
+            <option ${selected("documentation", "No documentation expected")}>No documentation expected</option>
+            <option ${selected("documentation", "Brief student explanation")}>Brief student explanation</option>
+            <option ${selected("documentation", "Documentation may be requested")}>Documentation may be requested</option>
+            <option ${selected("documentation", "Documentation required")}>Documentation required</option>
+          </select>
+
+          <div class="row">
+            <div>
+              <label for="communicationTiming">How quickly should students communicate?</label>
+              <select id="communicationTiming" name="communicationTiming">
+                <option value="">Select one</option>
+                <option ${selected("communicationTiming", "Before the deadline when possible")}>Before the deadline when possible</option>
+                <option ${selected("communicationTiming", "Within 24 hours")}>Within 24 hours</option>
+                <option ${selected("communicationTiming", "Within 48 hours")}>Within 48 hours</option>
+                <option ${selected("communicationTiming", "As soon as safely able")}>As soon as safely able</option>
+                <option ${selected("communicationTiming", "Other")}>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="communicationMethod">How should students communicate?</label>
+              <input type="text" id="communicationMethod" name="communicationMethod" value="${h(val("communicationMethod"))}" placeholder="College email, LMS message, office hours, etc.">
+            </div>
+          </div>
+
+          <div id="otherTimingWrap" class="${val("communicationTiming") === "Other" ? "" : "hidden"}">
+            <label for="otherTiming">Other communication timing</label>
+            <input type="text" id="otherTiming" name="otherTiming" value="${h(val("otherTiming"))}" placeholder="Describe timing expectation">
+          </div>
+        </div>
+      `;
+
+      document.getElementById("hasExtenuating").addEventListener("change", e => {
+        state.hasExtenuating = e.target.value;
+        localStorage.setItem("syllabusPolicyBuilder", JSON.stringify(state));
+        renderExtenuating();
+      });
+
+      const timing = document.getElementById("communicationTiming");
+      if (timing) {
+        timing.addEventListener("change", e => {
+          state.communicationTiming = e.target.value;
+          localStorage.setItem("syllabusPolicyBuilder", JSON.stringify(state));
+          renderExtenuating();
+        });
+      }
+    }
+
+    function renderFinalCheck() {
+      screen.innerHTML = `
+        <div class="section-label">Final Check</div>
+        <h2>Before the app writes the policy, check for consistency and predictability.</h2>
+
+        <div class="rationale">
+          A strong syllabus policy should be something you can uphold for all students and across repeated situations.
+          It should also help students predict what will likely happen before they ask.
+          If the answer depends entirely on instructor discretion, the policy may need more specific boundaries.
+        </div>
+
+        <label for="maintainable">Can you uphold and maintain these levels of severity, rigidity, and verification consistently for all students?</label>
+        <select id="maintainable" name="maintainable">
+          <option value="">Select one</option>
+          <option ${selected("maintainable", "Yes")}>Yes</option>
+          <option ${selected("maintainable", "Not sure")}>Not sure</option>
+          <option ${selected("maintainable", "No")}>No</option>
+        </select>
+
+        <label for="predictable">Could a student predict the likely outcome of a circumstance from this policy?</label>
+        <select id="predictable" name="predictable">
+          <option value="">Select one</option>
+          <option ${selected("predictable", "Yes")}>Yes</option>
+          <option ${selected("predictable", "Not sure")}>Not sure</option>
+          <option ${selected("predictable", "No")}>No</option>
+        </select>
+
+        <div id="reconsiderWarning" class="${
+          val("maintainable") === "No" ||
+          val("maintainable") === "Not sure" ||
+          val("predictable") === "No" ||
+          val("predictable") === "Not sure"
+            ? "warning"
+            : "hidden"
+        }">
+          Consider going back to add clearer limits, timelines, examples, documentation expectations, or assignment-specific differences before generating the policy.
+        </div>
+      `;
+
+      ["maintainable", "predictable"].forEach(id => {
+        document.getElementById(id).addEventListener("change", e => {
+          state[id] = e.target.value;
+          localStorage.setItem("syllabusPolicyBuilder", JSON.stringify(state));
+          renderFinalCheck();
+        });
+      });
+    }
+
+    function modalityLanguage() {
+      const modality = val("modality");
+
+      if (modality === "Asynchronous online") {
+        return "Because this course is asynchronous online, regular engagement with the course site, announcements, deadlines, and learning activities is essential.";
+      }
+
+      if (modality === "Mixed mode") {
+        return "Because this course is mixed mode, students are responsible for participating in both the scheduled and online portions of the course.";
+      }
+
+      if (modality === "Face-to-face") {
+        return "Because this course meets face-to-face, class meetings are an important part of learning, practice, feedback, and community.";
+      }
+
+      return "";
+    }
+
+    function documentationLanguage() {
+      const doc = val("documentation");
+
+      if (doc === "No documentation expected") {
+        return "In most situations, documentation is not expected. I may ask for a brief explanation so that I can understand the timing and impact of the situation.";
+      }
+
+      if (doc === "Brief student explanation") {
+        return "A brief student explanation is usually enough. You do not need to share private or highly sensitive details.";
+      }
+
+      if (doc === "Documentation may be requested") {
+        return "Documentation may be requested when needed to support a significant exception. You do not need to share private or highly sensitive details. Documentation only needs to show enough information to verify your name, the relevant dates, and the issuing official or office, such as a doctor, county court, police officer, employer, or other appropriate source.";
+      }
+
+      if (doc === "Documentation required") {
+        return "Documentation is required for this type of exception. You do not need to share private or highly sensitive details. Documentation only needs to show enough information to verify your name, the relevant dates, and the issuing official or office, such as a doctor, county court, police officer, employer, or other appropriate source.";
+      }
+
+      return "";
+    }
+
+    function assignmentText() {
+      const assignments = [...arr("assignments")];
+      if (val("otherAssignments")) assignments.push(val("otherAssignments"));
+      return assignments.length ? assignments.join(", ") : "course assignments and activities";
+    }
+
+    function communicationTimingText() {
+      return val("communicationTiming") === "Other"
+        ? val("otherTiming", "as soon as possible")
+        : val("communicationTiming", "as soon as safely able");
+    }
+
+    function communicationMethodText() {
+      return val("communicationMethod", "college email or the course LMS");
+    }
+
+    function policyPurposeText(fallback) {
+      return val("typeReflection", fallback);
+    }
+
+    function generatePolicy() {
+      save();
+
+      const policyName = selectedPolicyName();
+      const scope = assignmentText();
+      const communicationTiming = communicationTimingText();
+      const communicationMethod = communicationMethodText();
+
+      let text = `${policyName}\n\n`;
+
+      if (policyName === "Attendance") {
+        text += `Purpose\n`;
+        text += `${policyPurposeText("Attendance supports student learning, participation, timely feedback, and connection to the course.")} `;
+        text += `${modalityLanguage()}\n\n`;
+
+        text += `Scope\n`;
+        text += `This attendance policy applies to ${scope}.\n\n`;
+
+        text += `Instructor Role\n`;
+        text += `${val("instructorRole", "My role is to explain the attendance policy clearly, communicate how attendance affects grades, and apply the policy consistently.")}\n\n`;
+
+        text += `Student Responsibilities\n`;
+        text += `${val("studentResponsibilities", "Students are responsible for attending scheduled class meetings or required course activities, keeping track of their absences, and communicating when circumstances affect attendance.")}\n\n`;
+
+        text += `Attendance Expectations and Grade Impact\n`;
+        text += `Students may have up to ${val("allowedAbsences", "[number]")} absence(s) without an attendance-related grade penalty. `;
+        text += `${val("attendancePenalty", "After that number, additional absences may result in a grade-related penalty as described by the instructor.")} `;
+
+        if (val("attendanceTardies")) text += `${val("attendanceTardies")} `;
+        if (val("attendanceActivities")) text += `${val("attendanceActivities")} `;
+
+        text += `Attendance consequences are limited to the grade-related consequences described in this policy. I do not withdraw students from the course for attendance.\n\n`;
+
+        if (val("hasExtenuating") === "Yes") {
+          text += `Extenuating Circumstances\n`;
+          text += `I recognize that students may experience circumstances that interfere with attendance. Situations such as ${val("extenuatingExamples", "significant illness, caregiving responsibilities, bereavement, transportation disruption, technology failure, legal obligations, military service, religious observance, or other emergencies")} may warrant flexibility or an exception. This list is not exhaustive.\n\n`;
+
+          text += `Communication and Verification\n`;
+          text += `If you experience an extenuating circumstance, contact me through ${communicationMethod} ${communicationTiming.toLowerCase()}. `;
+          text += `${documentationLanguage()} Once I receive the needed information, we will identify the appropriate next step when possible.\n\n`;
+        }
+
+        text += `Consistency and Fairness\n`;
+        text += `This policy is intended to be clear, direct, and inclusive. Students should be able to understand how attendance affects their grade and what steps to take when a significant circumstance affects their ability to attend.`;
+
+        return text.trim();
+      }
+
+      if (policyName === "Late or Make-Up Work") {
+        text += `Purpose\n`;
+        text += `${policyPurposeText("This policy is designed to support student learning, fairness, and clear communication about deadlines and make-up work.")} `;
+        text += `${modalityLanguage()}\n\n`;
+
+        text += `Scope\n`;
+        text += `This policy applies to: ${scope}.\n\n`;
+
+        text += `Instructor Role\n`;
+        text += `${val("instructorRole", "My role is to provide clear deadlines, timely feedback, reasonable support, and consistent application of the late or make-up work policy.")}\n\n`;
+
+        text += `Student Responsibilities\n`;
+        text += `${val("studentResponsibilities", "Students are responsible for checking course communication, keeping track of deadlines, planning ahead when possible, and contacting me when a concern affects their ability to complete work.")}\n\n`;
+
+        text += `Late and Make-Up Work Expectations\n`;
+        text += `${val("mainExpectation", "Students are expected to submit work by the posted deadline and communicate early when a serious issue affects their ability to complete work.")} `;
+        text += `${val("standardOutcome", "When work is submitted late or missed, there may be limits on available credit, make-up options, or timelines.")} `;
+        text += `${val("limits", "Some work may not be eligible for full credit or may not be available after feedback has been returned or the relevant course activity has passed.")}\n\n`;
+
+        if (val("appliesEqually") === "Yes") {
+          text += `Assignment Differences\n`;
+          text += `This policy applies equally to the assignments and activities listed above unless a specific assignment prompt states otherwise.\n\n`;
+        }
+
+        if (val("appliesEqually") === "No") {
+          text += `Assignment Differences\n`;
+          text += `${val("assignmentDifferences", "Some assignments may have different late or make-up options because they depend on timing, participation, collaboration, feedback, or course sequencing.")}\n\n`;
+        }
+
+        if (val("hasExtenuating") === "Yes") {
+          text += `Extenuating Circumstances\n`;
+          text += `I recognize that students may experience circumstances that interfere with coursework. Situations such as ${val("extenuatingExamples", "significant illness, caregiving responsibilities, bereavement, transportation disruption, technology failure, legal obligations, military service, religious observance, or other emergencies")} may warrant flexibility or an exception. This list is not exhaustive.\n\n`;
+
+          text += `Communication and Verification\n`;
+          text += `If you experience an extenuating circumstance, contact me through ${communicationMethod} ${communicationTiming.toLowerCase()}. `;
+          text += `${documentationLanguage()} Once I receive the needed information, we will identify the appropriate next step, which may include an extension, make-up option, alternate assignment, or other reasonable course-specific solution.\n\n`;
+        }
+
+        text += `Consistency and Fairness\n`;
+        text += `This policy is intended to be direct, inclusive, and predictable. It helps students understand the likely outcome of a situation while allowing the course to remain fair and manageable for everyone.`;
+
+        return text.trim();
+      }
+
+      if (policyName === "Academic Integrity") {
+        text = `All forms of academic dishonesty are prohibited at Valencia College. Academic dishonesty includes, but is not limited to, acts or attempted acts of plagiarism, cheating, furnishing false information, forgery, alteration or misuse of documents, misconduct during a testing situation, facilitating academic dishonesty, and misuse of identification with intent to defraud or deceive.\n\n`;
+
+        text += `Course Expectations\n`;
+        text += `${policyPurposeText("Academic integrity supports fair assessment, trust in the learning process, and the value of each student’s own work.")} `;
+        text += `${val("integrityExpectation", "Students are expected to submit their own work, properly cite sources, follow assignment directions, and ask questions before using outside help, technology, or collaboration in ways that are unclear.")}\n\n`;
+
+        text += `Artificial Intelligence Use\n`;
+        text += `${val("aiUse", "AI tools may only be used in this course when the assignment directions specifically allow them. If AI use is allowed, students are responsible for following the stated limits and acknowledging or citing AI use when required. Submitting AI-generated work as your own when it is not permitted is a form of academic dishonesty.")}\n\n`;
+
+        text += `Instructor Role\n`;
+        text += `${val("instructorRole", "My role is to explain academic integrity expectations, answer questions about appropriate use of sources or tools, and apply academic integrity policies consistently.")}\n\n`;
+
+        text += `Student Responsibilities\n`;
+        text += `${val("studentResponsibilities", "Students are responsible for understanding assignment directions, using sources and technology appropriately, completing their own work, and asking questions before submitting work if expectations are unclear.")}\n\n`;
+
+        text += `Penalties\n`;
+        text += `First offense: ${val("firstOffense", "A grade of 0 on the assignment and a required meeting with the instructor.")}\n`;
+        text += `Second offense: ${val("secondOffense", "A grade of 0 on the assignment and a formal report to the appropriate college office.")}\n`;
+        text += `Third or severe offense: ${val("thirdOffense", "A grade of 0 on the assignment or exam, possible course-level grade consequences, and a formal report to the Office of Student Conduct.")}\n\n`;
+
+        text += `Consistency and Fairness\n`;
+        text += `This policy is intended to make expectations clear before work is submitted. Students who are unsure whether a source, tool, collaboration, or use of AI is allowed should ask before submitting the work.`;
+
+        return text.trim();
+      }
+
+      if (policyName === "Exam Proctoring") {
+        text += `Purpose\n`;
+        text += `${policyPurposeText("Exam proctoring is used to support academic integrity, fairness, and consistent testing conditions.")} `;
+        text += `${modalityLanguage()}\n\n`;
+
+        text += `Proctoring Method\n`;
+        text += `Exams in this course are proctored using ${val("proctoringUsed", "[Honorlock or LockDown Browser]")}.\n\n`;
+
+        if (allowsFaceToFaceProctoring() && val("faceToFaceProctoring").startsWith("Yes")) {
+          text += `Face-to-Face Proctoring\n`;
+          text += `${val("faceToFaceProctoring", "Face-to-face proctoring may be available or required for some exams.")}. `;
+          text += `${val("faceToFaceProctoringDetails", "Students who use or are assigned face-to-face proctoring must follow the posted testing location, time, identification, and exam procedures.")}\n\n`;
+        }
+
+        text += `Student Requirements\n`;
+        text += `${val("studentRequirements", "Students are responsible for meeting the technical, identification, environmental, and procedural requirements for proctored exams.")}\n\n`;
+
+        text += `Procedure\n`;
+        text += `${val("proctoringProcedure", "Students must follow all posted exam procedures, including identity verification, room scan, camera and microphone requirements, and restrictions on materials or websites.")}\n\n`;
+
+        text += `Consequences\n`;
+        text += `${val("minorViolations", "Minor Procedural Issues, such as poor lighting, a partial room scan, or noise in the background: On the first attempt, a warning will be issued by email. If the behavior continues, a 10% point deduction will be applied to the exam.")}\n\n`;
+
+        text += `${val("majorViolations", "Major Procedural Violations, such as failure to perform a room scan, unauthorized materials on the desk, leaving the camera view, or only part of the face being visible: On the first attempt, a required Zoom meeting will be scheduled. If the behavior continues on the next exam, the exam will be invalidated and a grade of 0 will be recorded.")}\n\n`;
+
+        text += `${val("dishonestyEvidence", "Evidence of Academic Dishonesty, such as using a phone, collaborating with others, or accessing unauthorized websites: The exam will receive a grade of 0 and a formal report will be filed with the Office of Student Conduct.")}\n\n`;
+
+        text += `Instructor Role\n`;
+        text += `${val("instructorRole", "My role is to provide the proctoring requirements in advance, explain the procedure, review flagged incidents, and apply consequences consistently.")}\n\n`;
+
+        text += `Student Responsibilities\n`;
+        text += `${val("studentResponsibilities", "Students are responsible for reading the proctoring directions before the exam, testing required technology in advance, following all procedures, and contacting the instructor promptly if a technical issue occurs.")}\n\n`;
+
+        text += `Connection to Academic Integrity\n`;
+        text += `Evidence of academic dishonesty during a proctored exam may also be addressed under the course academic integrity policy and reported to the appropriate college office.`;
+
+        return text.trim();
+      }
+
+      return text.trim();
+    }
+
+    nextBtn.addEventListener("click", () => {
+      save();
+
+      if (current < screens.length - 1) {
+        current++;
+        render();
+      } else {
+        builderForm.classList.add("hidden");
+        draftScreen.classList.remove("hidden");
+        policyDraft.value = generatePolicy();
+        progressBar.style.width = "100%";
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      save();
+
+      if (current > 0) {
+        current--;
+        render();
+      }
+    });
+
+    document.getElementById("editBtn").addEventListener("click", () => {
+      draftScreen.classList.add("hidden");
+      builderForm.classList.remove("hidden");
+      render();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(policyDraft.value);
+      alert("Policy copied to clipboard.");
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const blob = new Blob([policyDraft.value], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "syllabus-policy-draft.txt";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", resetApp);
+
+    render();
+  </script>
+</body>
+</html>
